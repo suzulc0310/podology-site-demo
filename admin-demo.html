@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Записи — панель мастера</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#faf6f3">
+  <link rel="icon" type="image/svg+xml" href="static/img/logo.svg">
+  <link rel="preload" href="static/fonts/cormorant-normal-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/styles.css?v=1.2">
+  <link rel="stylesheet" href="static/css/admin.css?v=1.2">
+  
+  <link rel="stylesheet" href="static/css/demo.css">
+</head>
+<body class="admin-body ">
+<div class="demo-banner" role="status">
+  <strong>Демо-панель</strong>
+  <span>Данные вымышлены, действия не сохраняются. Настоящая панель работает только в локальной версии сайта.</span>
+  <a href="index.html">Вернуться на сайт</a>
+</div>
+  
+    
+  
+
+  <header class="admin-header">
+    <div class="container admin-header__inner">
+      <a class="admin-brand" href="admin-demo.html">
+        <img src="static/img/logo.svg" alt="" width="38" height="38">
+        <span>Подолог Трефилова Инна</span>
+      </a>
+      <div class="admin-header__actions">
+        <span class="admin-header__label">Панель мастера</span>
+        <a class="btn btn--tiny btn--outline" href="index.html" target="_blank" rel="noopener">Открыть сайт</a>
+        
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    
+<div class="container admin-page">
+<div class="demo-admin-note"><strong>Демо-режим.</strong> Это статическая страница для знакомства с интерфейсом. Заявки и телефонные номера вымышлены, кнопки подтверждения и отмены отключены. Настоящие записи и управление доступны только в Flask-версии.</div>
+  <div class="admin-page-head">
+    <div>
+      <p class="eyebrow">Панель мастера</p>
+      <h1>Здравствуйте, <em>Инна Витальевна</em></h1>
+      <p class="admin-page-head__date">Суббота, 5 декабря 2026</p>
+    </div>
+    <div class="admin-page-head__actions">
+      <a class="btn btn--outline btn--small" href="admin-demo.html">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 1-2.3-5.7M20 4v7h-7"/></svg>
+        Обновить
+      </a>
+      <a class="btn btn--primary btn--small" href="index.html#booking" target="_blank" rel="noopener">Открыть запись на сайте</a>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <a class="stat-card stat-card--lilac" href="admin-demo.html">
+      <span class="stat-card__label">Ожидают подтверждения</span>
+      <strong class="stat-card__value">2</strong>
+      <span class="stat-card__hint">Проверьте и подтвердите</span>
+    </a>
+    <div class="stat-card stat-card--sage">
+      <span class="stat-card__label">Записей на сегодня</span>
+      <strong class="stat-card__value">0</strong>
+      <span class="stat-card__hint">С учётом ожидающих</span>
+    </div>
+    <a class="stat-card stat-card--plum" href="admin-demo.html">
+      <span class="stat-card__label">Подтверждено на будущее</span>
+      <strong class="stat-card__value">1</strong>
+      <span class="stat-card__hint">Занятые окошки</span>
+    </a>
+  </div>
+
+  <div class="admin-toolbar">
+    <nav class="admin-tabs" aria-label="Фильтр записей">
+      
+      
+        <a class="admin-tab is-active" href="admin-demo.html">
+          Актуальные <span>3</span>
+        </a>
+      
+        <a class="admin-tab " href="admin-demo.html">
+          Ожидают <span>2</span>
+        </a>
+      
+        <a class="admin-tab " href="admin-demo.html">
+          Подтверждены <span>1</span>
+        </a>
+      
+        <a class="admin-tab " href="admin-demo.html">
+          Отменённые <span>1</span>
+        </a>
+      
+        <a class="admin-tab " href="admin-demo.html">
+          Все <span>4</span>
+        </a>
+      
+    </nav>
+
+    <form class="admin-search" method="get" action="admin-demo.html">
+      <input type="hidden" name="status" value="active">
+      <label class="visually-hidden" for="adminSearch">Поиск по имени, телефону или услуге</label>
+      <input type="search" id="adminSearch" name="q" value="" placeholder="Имя, телефон или услуга">
+      <button class="btn btn--small btn--primary" type="submit">Найти</button>
+      
+    </form>
+  </div>
+
+  
+
+  
+    <div class="day-groups">
+      
+        <section class="day-group">
+          <div class="day-group__head">
+            <h2 class="day-group__title">Понедельник, 7 декабря 2026</h2>
+            
+            <span class="day-group__count">3 записи</span>
+          </div>
+
+          <div class="day-group__list">
+            
+              <article class="booking-row booking-row--pending">
+                <div class="booking-row__time">
+                  <strong>10:00</strong>
+                  <span>60 минут</span>
+                </div>
+
+                <div class="booking-row__main">
+                  <div class="booking-row__top">
+                    <h3>Анна</h3>
+                    <span class="status status--pending">Ожидает подтверждения</span>
+                  </div>
+                  <p class="booking-row__service">Сложный гигиенический педикюр</p>
+                  <div class="booking-row__meta">
+                    <a href="tel:+79000000001">+7 (900) 000-00-01</a>
+                    <span>Заявка от 01.12.2026, 09:15</span>
+                  </div>
+                </div>
+
+                <div class="booking-row__actions">
+                  <a class="btn btn--tiny btn--outline" href="tel:+79000000001">Позвонить</a>
+
+                  
+                    
+                  
+
+                  
+                    
+                  
+                </div>
+              </article>
+            
+              <article class="booking-row booking-row--confirmed">
+                <div class="booking-row__time">
+                  <strong>15:00</strong>
+                  <span>60 минут</span>
+                </div>
+
+                <div class="booking-row__main">
+                  <div class="booking-row__top">
+                    <h3>Мария</h3>
+                    <span class="status status--confirmed">Подтверждена</span>
+                  </div>
+                  <p class="booking-row__service">Помощь при врастании ногтей</p>
+                  <div class="booking-row__meta">
+                    <a href="tel:+79000000002">+7 (900) 000-00-02</a>
+                    <span>Заявка от 01.12.2026, 09:15</span>
+                  </div>
+                </div>
+
+                <div class="booking-row__actions">
+                  <a class="btn btn--tiny btn--outline" href="tel:+79000000002">Позвонить</a>
+
+                  
+
+                  
+                    
+                  
+                </div>
+              </article>
+            
+              <article class="booking-row booking-row--pending">
+                <div class="booking-row__time">
+                  <strong>12:00</strong>
+                  <span>60 минут</span>
+                </div>
+
+                <div class="booking-row__main">
+                  <div class="booking-row__top">
+                    <h3>Екатерина</h3>
+                    <span class="status status--pending">Ожидает подтверждения</span>
+                  </div>
+                  <p class="booking-row__service">Протезирование ногтей</p>
+                  <div class="booking-row__meta">
+                    <a href="tel:+79000000003">+7 (900) 000-00-03</a>
+                    <span>Заявка от 01.12.2026, 09:15</span>
+                  </div>
+                </div>
+
+                <div class="booking-row__actions">
+                  <a class="btn btn--tiny btn--outline" href="tel:+79000000003">Позвонить</a>
+
+                  
+                    
+                  
+
+                  
+                    
+                  
+                </div>
+              </article>
+            
+          </div>
+        </section>
+      
+        <section class="day-group">
+          <div class="day-group__head">
+            <h2 class="day-group__title">Среда, 9 декабря 2026</h2>
+            
+            <span class="day-group__count">1 запись</span>
+          </div>
+
+          <div class="day-group__list">
+            
+              <article class="booking-row booking-row--cancelled">
+                <div class="booking-row__time">
+                  <strong>16:00</strong>
+                  <span>60 минут</span>
+                </div>
+
+                <div class="booking-row__main">
+                  <div class="booking-row__top">
+                    <h3>Ольга</h3>
+                    <span class="status status--cancelled">Отменена</span>
+                  </div>
+                  <p class="booking-row__service">Нужна консультация</p>
+                  <div class="booking-row__meta">
+                    <a href="tel:+79000000004">+7 (900) 000-00-04</a>
+                    <span>Заявка от 01.12.2026, 09:15</span>
+                  </div>
+                </div>
+
+                <div class="booking-row__actions">
+                  <a class="btn btn--tiny btn--outline" href="tel:+79000000004">Позвонить</a>
+
+                  
+
+                  
+                </div>
+              </article>
+            
+          </div>
+        </section>
+      
+    </div>
+
+    <p class="admin-note">Подтверждённая запись занимает окошко в календаре. Отменённая — снова становится свободной для клиентов. Клиент не получает автоматическое уведомление: при необходимости позвоните ему.</p>
+  
+</div>
+
+  </main>
+
+  <footer class="admin-footer">
+    <div class="container admin-footer__inner">
+      <span>© 2026 Подолог Трефилова Инна</span>
+      <span>Заявки хранятся только на этом сайте</span>
+    </div>
+  </footer>
+
+  <script src="static/js/admin.js?v=1.2" defer></script>
+  
+</body>
+</html>

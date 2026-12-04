@@ -1,0 +1,59 @@
+/* Оформление статической демо-версии для GitHub Pages. */
+
+.demo-banner {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.9rem;
+  padding: 0.72rem 1rem;
+  background: #403247;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.demo-banner strong {
+  color: #e8d9f0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.demo-banner a {
+  color: #f5ecf8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-banner a:hover {
+  color: #fff;
+}
+
+.demo-admin-note {
+  margin: 0 0 1.4rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d8c7e1;
+  border-radius: 14px;
+  background: #f7effa;
+  color: #403247;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.demo-admin-note strong {
+  color: #76647b;
+}
+
+@media (max-width: 640px) {
+  .demo-banner {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.68rem;
+  }
+}
