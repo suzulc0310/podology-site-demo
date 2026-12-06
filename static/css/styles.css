@@ -475,6 +475,8 @@ ol {
 }
 
 .nav-toggle {
+  position: relative;
+  z-index: 140;
   display: none;
   flex-direction: column;
   align-items: center;
