@@ -112,7 +112,7 @@
 
     plan.forEach(([time, status]) => {
       let day = addDays(today, offset);
-      while (day.getDay() === 0) {
+      while (day.getDay() === 0 || day.getDay() === 6) {
         offset += 1;
         day = addDays(today, offset);
       }
@@ -164,7 +164,7 @@
   }
 
   function slotStatus(day, time, slots) {
-    if (day.getDay() === 0) {
+    if (day.getDay() === 0 || day.getDay() === 6) {
       return "closed";
     }
     if (day > horizon) {
@@ -194,7 +194,7 @@
     const days = [];
     for (let index = 0; index < 7; index += 1) {
       const day = addDays(requested, index);
-      const closed = day.getDay() === 0;
+      const closed = day.getDay() === 0 || day.getDay() === 6;
       days.push({
         date: dateKey(day),
         weekday: WEEKDAYS_SHORT[(day.getDay() + 6) % 7],
@@ -204,6 +204,9 @@
         is_today: dateKey(day) === dateKey(today),
         is_past: day.getTime() < today.getTime(),
         closed,
+        closed_label: closed ? "Выходной" : "",
+        closed_note: closed ? "по договоренности" : "",
+        phone_note: closed ? "запись по телефону" : "",
         slots: SLOT_TIMES.map((time) => ({
           time,
           label: time,
@@ -267,7 +270,16 @@
       return jsonResponse({ ok: false, error: "Проверьте заполнение формы.", fields }, 400);
     }
 
-    if (requestedDate.getDay() === 0 || requestedDate.getTime() < today.getTime() || requestedDate > horizon) {
+    if (requestedDate.getDay() === 0 || requestedDate.getDay() === 6) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: "В субботу и воскресенье онлайн-запись недоступна. Приём в выходные — по договоренности, запись по телефону +7 (920) 821-71-21.",
+        },
+        400
+      );
+    }
+    if (requestedDate.getTime() < today.getTime() || requestedDate > horizon) {
       return jsonResponse({ ok: false, error: "Эта дата недоступна для записи." }, 400);
     }
     if (slotDateTime(requestedDate, payload.time) <= new Date(Date.now() + LEAD_MINUTES * 60 * 1000)) {

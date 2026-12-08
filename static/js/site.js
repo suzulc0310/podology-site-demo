@@ -355,7 +355,7 @@
 
     function dayMessage(day) {
       if (day.closed) {
-        return "Выходной";
+        return day.closed_label || "Выходной";
       }
       const usable = day.slots.filter(
         (slot) => slot.status !== "closed" && slot.status !== "unavailable"
@@ -379,7 +379,8 @@
       if (day.closed) {
         wrapper.classList.add("cal-day--closed");
       }
-      wrapper.setAttribute("aria-label", `${day.weekday_full}, ${day.day} ${day.month}`);
+      const weekendLabel = day.closed ? ", выходной, по договоренности, запись по телефону" : "";
+      wrapper.setAttribute("aria-label", `${day.weekday_full}, ${day.day} ${day.month}${weekendLabel}`);
 
       const head = document.createElement("div");
       head.className = "cal-day__head";
@@ -405,6 +406,20 @@
         note.className = "cal-day__closed";
         note.textContent = message;
         wrapper.append(note);
+
+        if (day.closed) {
+          const arrangement = document.createElement("span");
+          arrangement.className = "cal-day__arrangement";
+          arrangement.textContent = day.closed_note || "по договоренности";
+
+          const phoneNote = document.createElement("a");
+          phoneNote.className = "cal-day__phone";
+          phoneNote.href = "tel:+79208217121";
+          phoneNote.textContent = day.phone_note || "запись по телефону";
+
+          wrapper.append(arrangement, phoneNote);
+        }
+
         return wrapper;
       }
 

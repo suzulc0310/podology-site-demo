@@ -629,6 +629,15 @@ body.nav-open .nav-backdrop {
   line-height: 1.4;
 }
 
+.hero__fact-note {
+  display: inline-block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
 .hero__visual {
   position: relative;
   display: flex;
@@ -1457,10 +1466,30 @@ body.nav-open .nav-backdrop {
 }
 
 .cal-day__closed {
-  padding: 0.8rem 0;
+  padding: 0.45rem 0 0.15rem;
   color: var(--muted);
   font-size: 0.62rem;
   text-align: center;
+}
+
+.cal-day__arrangement {
+  display: block;
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.cal-day__phone {
+  display: block;
+  margin-top: 0.18rem;
+  color: var(--mauve);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .calendar__note {
@@ -2625,7 +2654,13 @@ body.nav-open .nav-backdrop {
 
   .cal-day__closed {
     grid-column: 2;
-    padding: 0.5rem 0;
+    padding: 0.5rem 0 0.15rem;
+    text-align: left;
+  }
+
+  .cal-day__arrangement,
+  .cal-day__phone {
+    grid-column: 2;
     text-align: left;
   }
 
